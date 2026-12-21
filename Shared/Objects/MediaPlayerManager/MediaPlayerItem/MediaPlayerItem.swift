@@ -58,6 +58,9 @@ final class MediaPlayerItem {
     /// Replay captions never change the persistent selection or Jellyfin reports.
     private(set) var temporarySubtitleTracks: SubtitleTrackSelection?
 
+    /// Who is on screen and when, if the server has the X-Ray plugin and has analysed this media source.
+    private(set) var xrayTimeline: XRayTimeline?
+
     let previewImageProvider: PreviewImageProvider?
     let temporaryFiles: PlaybackTemporaryFiles
     let thumbnailProvider: ThumbnailProvider?
@@ -187,6 +190,25 @@ final class MediaPlayerItem {
         let preferences = MediaPlayerItemPreferences(item: self)
         mediaPreferences = preferences
         preferences.start()
+
+        loadXRayTimeline(userSession: mediaSession.userSession)
+    }
+
+    private func loadXRayTimeline(userSession: UserSession) {
+        guard xrayTimeline == nil,
+              baseItem.mediaType == .video,
+              !baseItem.isLiveStream,
+              let mediaSourceID = mediaSource.id else { return }
+
+        let client = userSession.client
+
+        Task { [weak self] in
+            let timeline = await XRayTimeline.load(mediaSourceID: mediaSourceID, client: client)
+
+            guard let self, mediaSession?.playbackItem === self else { return }
+
+            xrayTimeline = timeline
+        }
     }
 
     func resumingIntent(at position: Duration) -> PlaybackIntent {
