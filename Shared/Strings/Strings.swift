@@ -890,6 +890,8 @@ internal enum L10n {
   internal static let inker = L10n.tr("Localizable", "inker", fallback: "Inker")
   /// In progress
   internal static let inProgress = L10n.tr("Localizable", "inProgress", fallback: "In progress")
+  /// In scene
+  internal static let inScene = L10n.tr("Localizable", "inScene", fallback: "In scene")
   /// Install
   internal static let install = L10n.tr("Localizable", "install", fallback: "Install")
   /// Installed
@@ -1200,6 +1202,8 @@ internal enum L10n {
   internal static let noLocalServersFound = L10n.tr("Localizable", "noLocalServersFound", fallback: "No local servers found")
   /// None
   internal static let `none` = L10n.tr("Localizable", "none", fallback: "None")
+  /// No one recognized in this scene
+  internal static let noOneInScene = L10n.tr("Localizable", "noOneInScene", fallback: "No one recognized in this scene")
   /// No overview available
   internal static let noOverviewAvailable = L10n.tr("Localizable", "noOverviewAvailable", fallback: "No overview available")
   /// No programs

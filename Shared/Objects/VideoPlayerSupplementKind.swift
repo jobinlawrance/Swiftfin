@@ -16,6 +16,7 @@ enum VideoPlayerSupplementType: String, CaseIterable, Displayable, Equatable, Id
     case queue
     case playbackInformation
     case people
+    case inScene
 
     var displayText: Text {
         switch self {
@@ -27,6 +28,8 @@ enum VideoPlayerSupplementType: String, CaseIterable, Displayable, Equatable, Id
             L10n.queue
         case .people:
             L10n.people
+        case .inScene:
+            L10n.inScene
         case .playbackInformation:
             L10n.session
         }
@@ -46,10 +49,12 @@ enum VideoPlayerSupplementType: String, CaseIterable, Displayable, Equatable, Id
             "list.triangle"
         case .people:
             "person.2.fill"
+        case .inScene:
+            "person.crop.rectangle.stack.fill"
         case .playbackInformation:
             "waveform.circle.fill"
         }
     }
 
-    static let supportedCases: [VideoPlayerSupplementType] = [.info, .chapters, .queue]
+    static let supportedCases: [VideoPlayerSupplementType] = [.info, .chapters, .queue, .inScene]
 }

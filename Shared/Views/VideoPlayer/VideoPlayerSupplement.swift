@@ -58,6 +58,16 @@ extension VideoPlayerSupplementType {
 
             return MediaPeopleSupplement(people: people)
 
+        case .inScene:
+            // Only offered when the server's X-Ray plugin has a timeline for this media source
+            guard let timeline = item.xrayTimeline else { return nil }
+
+            return InSceneSupplement(
+                id: "InScene-\(item.mediaSource.id ?? "any")",
+                timeline: timeline,
+                cast: item.baseItem.people ?? []
+            )
+
         case .playbackInformation:
             return item.baseItem.id.map { PlaybackInfoSupplement(itemID: $0) }
         }
